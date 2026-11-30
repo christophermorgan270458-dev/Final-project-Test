@@ -1,5 +1,17 @@
 import csv
 
+def addGame():
+    print("adding")    
+    
+
+def viewGame():
+    print("viewing")
+
+
+def saveGame():
+    print("saving")
+
+
 def main():
     filename = "data.csv"
     try:
@@ -12,10 +24,26 @@ def main():
     finally:
         file.close()
 
+    running = True
+    while running == True:
+        userInput = input("Would you like to Add (a), View (v), or Save (s) a game?: ")
+        if userInput == "a":
+            addGame()
+        if userInput == "v":
+            viewGame()
+        if userInput == "s":
+            saveGame()
+
+        userInput = input("Would you like to quit? (y/n): ")
+        if userInput == "y":
+            running = False
 
 
-    with open(filename, "r") as file:
-        print("works")
+
+
+
+
+
 
 
 if __name__ == "__main__":
