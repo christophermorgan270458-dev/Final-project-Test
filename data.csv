@@ -1,1 +1,3 @@
-title, platform, genre, hours_played, rating, completion_status
+title,platform,genre,hours_played,rating,completion_status
+Ror2,Steam,Rougelike,200,9.6,77%
+Votv,Steam,Horror,6,9.0,10%
