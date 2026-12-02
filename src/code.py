@@ -21,10 +21,7 @@ def addGame(filename):
         csv_writer.writerow([title, platform, genre, hours_played, rating, completion_status])
 
 
-def viewGame(filename):
-    view_all = input("View all?(y/n): ")
-    view_game = input("View specific game?(y/n): ")
-    print("- - - - - - - - - -")
+def viewGame(filename, view_all, view_game):
     with open(filename) as file:
         csv_reader = csv.DictReader(file)
         if view_all == "y":
@@ -35,14 +32,14 @@ def viewGame(filename):
             for row in csv_reader:
                 if row["title"] == game_search:
                     print(f"{row["title"]}, {row["platform"]}, {row["genre"]}, {row["hours_played"]}, {row["rating"]}, {row["completion_status"]}")
-    print("- - - - - - - - - -")
 
 
     
-
-
 def saveGame():
     print("saving")
+
+
+
 
 
 def main():
@@ -66,10 +63,26 @@ def main():
         print("")
         if userInput == "a":
             addGame(filename)
+
+
         if userInput == "v":
-            viewGame(filename)
+            
+            view_all = input("View all?(y/n): ")
+            view_game = input("View specific game?(y/n): ")
+            viewGame(filename, view_all, view_game)
+            print("- - - - - - - - - -")
+
+            print("- - - - - - - - - -")
+
+
         if userInput == "s":
             saveGame()
+
+
+
+
+
+
 
         userInput = input("Would you like to quit? (y/n): ")
         if userInput == "y":
