@@ -24,6 +24,7 @@ def addGame(filename):
 def viewGame(filename, view_all, view_game):
     with open(filename) as file:
         csv_reader = csv.DictReader(file)
+        print("- - - - - - - - - -")
         if view_all == "y":
             for row in csv_reader:
                 print(f"{row["title"]}, {row["platform"]}, {row["genre"]}, {row["hours_played"]}, {row["rating"]}, {row["completion_status"]}")
@@ -32,11 +33,41 @@ def viewGame(filename, view_all, view_game):
             for row in csv_reader:
                 if row["title"] == game_search:
                     print(f"{row["title"]}, {row["platform"]}, {row["genre"]}, {row["hours_played"]}, {row["rating"]}, {row["completion_status"]}")
+        print("- - - - - - - - - -")
 
 
     
-def saveGame():
-    print("saving")
+def editGame(filename, game_name, new_row):
+    games = []
+    name_check = False
+    row_num = None
+
+    with open(filename, "r", newline="") as file:
+        csv_reader = csv.reader(file)
+        games = list(csv_reader)
+
+    for index, row in enumerate(games):
+        if row[0] == game_name:
+            name_check = True
+            row_num = index
+
+    if name_check == True:
+        games[row_num] = new_row  
+        with open(filename, "w", newline="") as file:
+            csv_writer = csv.writer(file)
+            csv_writer.writerows(games)
+
+    else:
+        print("Oops! Game name not found.")          
+
+
+
+
+
+
+#def deleteGame(filename, game_name):
+
+
 
 
 
@@ -58,7 +89,7 @@ def main():
     while running == True:
         print("")
         print("")
-        userInput = input("Would you like to Add (a), View (v), or Save (s) a game?: ")
+        userInput = input("Would you like to Add (a), View (v), Edit (e), or Delete (d) a game?: ")
         print("")
         print("")
         if userInput == "a":
@@ -66,18 +97,27 @@ def main():
 
 
         if userInput == "v":
-            
             view_all = input("View all?(y/n): ")
             view_game = input("View specific game?(y/n): ")
             viewGame(filename, view_all, view_game)
-            print("- - - - - - - - - -")
-
-            print("- - - - - - - - - -")
 
 
-        if userInput == "s":
-            saveGame()
+        if userInput == "e":
+            game_name = input("What is the name of the game you want to edit?: ")
 
+            title = input("What is the title of the game?: ")
+            platform  = input("What is the platform of the game?: ")
+            genre = input("What is the genre of the game?: ")
+            hours_played = input("What is your hours played of the game?: ")
+            rating = input("What is your rating of the game?: ")
+            completion_status = input("What is your completion status of the game?: ")
+            new_row = [title, platform, genre, hours_played, rating, completion_status]
+
+            editGame(filename, game_name, new_row)
+
+
+        if userInput == "d":
+            deleteGame()
 
 
 
