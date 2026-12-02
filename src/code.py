@@ -65,8 +65,28 @@ def editGame(filename, game_name, new_row):
 
 
 
-#def deleteGame(filename, game_name):
+def deleteGame(filename, game_name):
+    games = []
+    name_check = False
+    row_num = None
 
+    with open(filename, "r", newline="") as file:
+        csv_reader = csv.reader(file)
+        games = list(csv_reader)
+
+    for index, row in enumerate(games):
+        if row[0] == game_name:
+            name_check = True
+            row_num = index  
+
+    if name_check == True:
+        games.pop(row_num)
+        with open(filename, "w", newline="") as file:
+            csv_writer = csv.writer(file)
+            csv_writer.writerows(games)    
+
+    else:
+        print("Oops! Game name not found.")       
 
 
 
@@ -117,7 +137,8 @@ def main():
 
 
         if userInput == "d":
-            deleteGame()
+            game_name = input("What is the name of the game you want to DELETE?: ")
+            deleteGame(filename, game_name)
 
 
 
