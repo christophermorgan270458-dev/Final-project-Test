@@ -79,14 +79,25 @@ def gameFilter(filename):
     #filter returns a list of games the filter worked on
 
     games = []
+    filter_list = []
     filter = input("How do you want to filter the Games? (title, platform, genre, hours_played, rating, completion_status): ")
-    with open(filename, "r", newline="") as file:
-        csv_reader = csv.DictReader(file)
-        for row in csv_reader:
-            
+    filter_name = input("What is the filter?: ")
+    location = 0
+    with open(filename) as file:
+        csv_reader = csv.reader(file)
+        games = list(csv_reader)
+    
+    for index, row in enumerate(games[0]):
+        if row == filter:
+            location = index
 
+    games.pop(0)
+    
+    for index, row in enumerate(games):
+        if row[location] == filter_name:
+            filter_list.append(games[index])
 
-
+    return filter_list
 
 
 def gameStats(filename, stat_type):
@@ -142,7 +153,7 @@ def main():
     while running == True:
         print("")
         print("")
-        userInput = input("Would you like to View Game Statistics (s), Add (a), View (v), Edit (e), or Delete (d) a game?: ")
+        userInput = input("Would you like to View Game Statistics (s), Add (a), View (v), Edit (e), Filter (f), or Delete (d) a game?: ")
         print("")
         print("")
 
@@ -182,6 +193,9 @@ def main():
             if game_stats == "a":
                 print(gameStats(filename, "average rating"))
 
+
+        elif userInput == "f":
+            print(gameFilter(filename))
 
 
         userInput = input("Would you like to quit? (y/n): ")
