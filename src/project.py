@@ -58,7 +58,7 @@ def deleteGame(filename, game_name):
     row_num = None
 
     with open(filename, "r", newline="") as file:
-        csv_reader = csv.DictReader(file)
+        csv_reader = csv.reader(file)
         games = list(csv_reader)
 
     for index, row in enumerate(games):
