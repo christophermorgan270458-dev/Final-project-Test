@@ -22,7 +22,7 @@ def addGame(filename):
 
 
 
-def editGame(filename, game_name, new_row):
+def editGame(filename, game_name, new_info, single_edit):
     games = []
     name_check = False
     row_num = None
@@ -37,7 +37,13 @@ def editGame(filename, game_name, new_row):
             row_num = index
 
     if name_check == True:
-        games[row_num] = new_row  
+        
+        if single_edit == True:
+            filter_name = input("Which section do you want to edit? (title, platform, genre, hours_played, rating, completion_status):")
+
+        elif single_edit == False:
+            games[row_num] = new_info  
+
         with open(filename, "w", newline="") as file:
             csv_writer = csv.writer(file)
             csv_writer.writerows(games)
@@ -170,15 +176,36 @@ def main():
         elif userInput == "e":
             game_name = input("What is the name of the game you want to edit?: ")
 
-            title = input("What is the title of the game?: ")
-            platform  = input("What is the platform of the game?: ")
-            genre = input("What is the genre of the game?: ")
-            hours_played = input("What is your hours played of the game?: ")
-            rating = input("What is your rating of the game?: ")
-            completion_status = input("What is your completion status of the game?: ")
-            new_row = [title, platform, genre, hours_played, rating, completion_status]
+            single_edit = input("Would you like to edit all game data or one section? (all, one): ")
+            if single_edit == "all":     
+                title = input("What is the title of the game?: ")
+                platform  = input("What is the platform of the game?: ")
+                genre = input("What is the genre of the game?: ")
+                hours_played = input("What is your hours played of the game?: ")
+                rating = input("What is your rating of the game?: ")
+                completion_status = input("What is your completion status of the game?: ")
+                new_info = [title, platform, genre, hours_played, rating, completion_status]
+                editGame(filename, game_name, new_info, False)
 
-            editGame(filename, game_name, new_row)
+            elif single_edit == "one":
+                section_name = input("Which section do you want to edit? (title, platform, genre, hours played, rating, completion_status): ")
+                info = ""
+                if section_name == "title":
+                    info = input("What is the new title? : ")
+                elif section_name == "platform":
+                    info = input("What is the new platform?: ")
+                elif section_name == "genre":
+                    info = input("What is the new genre?: ")
+                elif section_name == "hours_played":
+                    info = input("What is the new hours played? (any whole positive number): ")
+                elif section_name == "rating":
+                    info = input("What is the new rating? (any number from 0.0 - 10.0): ")
+                elif section_name == "completion_status":
+                    info = input("What is the new completion status? (Ongoing, Completed): ")
+                new_info = [section_name, info]
+                editGame(filename, game_name, new_info, True)
+
+            
 
 
         elif userInput == "d":
